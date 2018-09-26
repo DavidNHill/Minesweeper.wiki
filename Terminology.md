@@ -17,3 +17,7 @@ All the candidate solutions are discovered by the [Brute force](https://github.c
 If there are _n_ unrevealed tiles in the game then a Candidate solutions is held as a _byte[n]_ array where each value in the array is either _mine_ or the value that tile must have for this candidate solution.
 
 For _x_ candidate solutions they are stored as a _byte[x][n]_ array.
+
+
+## Node ##
+In the context of the Brute force analysis processing a node is a possible future position the board could have.  If I consider clicking on a tile which can have a value of either a '2' or a '3', then this represents two future game positions only one of which can be true. But both have to be considered.
