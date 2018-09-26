@@ -6,3 +6,9 @@ A tile is considered to be living (or alive) if the tile is not yet revealed and
 There is no point to clicking on a non-living tile since you will either lose (it's a mine) or reveal the one possible value the tile could be. In either case the knowledge about the game is not increased. 
 
 If the game has no living tiles left then the odds of winning the game are **1-in-X** where X is the number of candidate solutions.
+
+
+## candidate solutions ##
+A candidate solution is a solution which satisfies all the revealed tiles and uses all the mines in the game.  One and only one of the candidate solutions will be the actual solution to the game.  If the number of candidate solutions is reduced to 1 then we have the solution to the game.
+
+All the candidate solutions are discovered by the [Brute force](https://github.com/DavidNHill/Minesweeper/wiki/Brute-force) processing.
