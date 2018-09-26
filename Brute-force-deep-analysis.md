@@ -8,7 +8,7 @@ Using the **candidate solutions** calculate which tiles are **alive** and the pr
 
 Let **P(Node, Tile)** = probability of winning the game from position **Node** if tile **Tile** is clicked
 
-For each living tile there are a maximum 9 possible values the tile can be. Each of these values represents a different Node; Node=0, Node=1,... Node=8 and they have a corresponding probability P(Node=0), P(Node=1), P(Node=8).
+For each living tile there are a maximum 9 possible values the tile can be, zero through 8. Each of these values represents a different Node; Node(Tile=0), Node(Tile=1),... Node(Tile=8) and they have a corresponding probability P(Node(Tile=0)), P(Node(Tile=1)), P(Node(Tile=8)).  Many of the probabilities will be zero, but at least 2 will be non-zero.
 
 For each of these new Nodes we need to determine what the odds of winning the game is. Using our definition above the odds of winning are:
 
