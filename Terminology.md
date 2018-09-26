@@ -8,7 +8,12 @@ There is no point to clicking on a non-living tile since you will either lose (i
 If the game has no living tiles left then the odds of winning the game are **1-in-X** where X is the number of candidate solutions.
 
 
-## candidate solutions ##
+## Candidate solutions ##
 A candidate solution is a solution which satisfies all the revealed tiles and uses all the mines in the game.  One and only one of the candidate solutions will be the actual solution to the game.  If the number of candidate solutions is reduced to 1 then we have the solution to the game.
 
 All the candidate solutions are discovered by the [Brute force](https://github.com/DavidNHill/Minesweeper/wiki/Brute-force) processing.
+
+### Coding details ###
+If there are _n_ unrevealed tiles in the game then a Candidate solutions is held as a _byte[n]_ array where each value in the array is either _mine_ or the value that tile must have for this candidate solution.
+
+For _x_ candidate solutions they are stored as a _byte[x][n]_ array.
