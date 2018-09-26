@@ -7,3 +7,6 @@ The solver uses 5 main strategies which I call
 3) [Probability engine](https://github.com/DavidNHill/Minesweeper/wiki/Probability-engine)
 4) [Brute force](https://github.com/DavidNHill/Minesweeper/wiki/Brute-force)
 5) [Brute force deep analysis](https://github.com/DavidNHill/Minesweeper/wiki/Brute-force-deep-analysis)
+
+
+The [Terminology](https://github.com/DavidNHill/Minesweeper/wiki/Terminology) page should be consulted when reading the other sections.
