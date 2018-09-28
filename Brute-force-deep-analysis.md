@@ -51,3 +51,69 @@ Caching the nodes seems to offer an improvement. If you have calculated P(NODE) 
 
 ### Autoplay safe moves ###
 If a living tile is 100% safe (No mine at this location for all candidate solutions) then don't bother checking any other branches. Since you can't die from playing here it can't affect your chances of winning the game.  This helps reduce the number of living tiles considered going forward. 
+
+## Pseudo code for recursive procedure ##
+
+(probably needs work)
+
+    `process(Node parent, Living tile, Decimal cutoff) {
+
+        result = 0;  // 
+
+        useCutoff = cutoff;
+
+        Node[] children = parent.getChildren(tile);  // get the possible nodes when playing tile
+
+        int notMines = parent.getSolutionSize() - parentAlive.mines;
+
+        for (Node child: parentAlive.children) {
+
+            if (child == null) {
+                continue;  // continue the loop but ignore this entry
+            }
+
+            // this is the maximum prob that this move can yield, i.e. if everything else left in the loop is 100%
+            Decimal maxProb = result + ( notMines / parent.getSolutionSize() ) 
+
+            // if the max probability is less than the current cutoff then no point doing the analysis
+            if (maxProb <= useCutoff) {
+                parentAlive.pruned = true;
+                return result;
+            }
+
+            Decimal best = 0;
+            if (child.getSolutionSize() == 1) {
+                best = BigDecimal.ONE;   // if only one solution left then we have solved it
+            } else if (child.getLivingLocations().isEmpty()) {
+                best = 1 / child.getSolutionSize() // no further information ==> all solution indistinguishable
+            } else {
+                for (Living alive: child.getLivingLocations()) {
+
+                    Decimal prob = process(child, alive, best);  // the recursive bit 
+
+                    if (best < prob){
+                        best = prob;
+                        child.bestLiving = alive;
+                    }
+                    // if there are no mines then this is a 100% certain move, so skip any further analysis
+                    if (alive.mines == 0) {
+                        break;
+                    }
+                }
+            }
+            
+            Decimal work = best * child.getSolutionSize() /  parent.getSolutionSize()
+
+            // store the best probability available at this node
+            child.probability = best;
+
+            result = result.add(work);	
+            notMines = notMines - child.getSolutionSize();  // reduce the number of not mines
+
+        }
+
+        parentAlive.probability = result;
+
+         return result;
+
+    }
