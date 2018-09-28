@@ -34,10 +34,17 @@ The recursion ends when either
 
 ## Efficiency optimisations ##
 ### Walking the tree ###
+Building the tree is an expensive operation but once done no further processing is required. You can now walk down the tree playing the best move and branching depending on what value is revealed.
 
-### Sorting the living nodes ###
+### Sorting the living locations ###
+When the living locations have been identified they can be sorted by the probability there is not a mine there. In practice this is the same as sorting by the number of candidate solutions which has a mine at that location. By prioritising the order you look at the living positions you make the pruning more efficient.
 
 ### Pruning the tree ###
+For each Node, if a branch of the tree can no longer be better then the current best branch then processing down it can be stopped.
+
+Lets us consider a node with at least two living locations. The first living location has to be explored and it returns a 77% chance to win. When we explore the next living location it has 3 possible values; a mine 10%, a '3' 70% and a '4' 20%.  We explore the '3' branch and discover a 80% to win from here. If we assume that the '4' branch will win 100% of the time then the best win% we could have down this path is (0.7 * 0.8) + (0.2 * 1) = 0.76 = 76%. So even before we have processed the '4' branch we can see that we can never do better than the 77% chance we have already got. We can safely stop processing this branch knowing we haven't missed the best solution.
+
+Pruning makes a massive difference to the processing speed.
 
 ### Caching the nodes ###
 
