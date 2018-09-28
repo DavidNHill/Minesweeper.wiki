@@ -42,10 +42,12 @@ When the living locations have been identified they can be sorted by the probabi
 ### Pruning the tree ###
 For each Node, if a branch of the tree can no longer be better then the current best branch then processing down it can be stopped.
 
-Lets us consider a node with at least two living locations. The first living location has to be explored and it returns a 77% chance to win. When we explore the next living location it has 3 possible values; a mine 10%, a '3' 70% and a '4' 20%.  We explore the '3' branch and discover a 80% to win from here. If we assume that the '4' branch will win 100% of the time then the best win% we could have down this path is (0.7 * 0.8) + (0.2 * 1) = 0.76 = 76%. So even before we have processed the '4' branch we can see that we can never do better than the 77% chance we have already got. We can safely stop processing this branch knowing we haven't missed the best solution.
+Consider a node with at least two living locations. The first living location has to be explored and it returns a 77% chance to win. When we explore the next living location it has 3 possible values; a mine 10%, a '3' 70% and a '4' 20%.  We explore the '3' branch and discover a 80% to win from here. If we assume that the '4' branch will win 100% of the time then the best win% we could have down this path is (0.7 * 0.8) + (0.2 * 1) = 0.76 = 76%. So even before we have processed the '4' branch we can see that we can never do better than the 77% chance we have already got. We can safely stop processing this branch knowing we haven't missed the best solution.
 
 Pruning makes a massive difference to the processing speed.
 
 ### Caching the nodes ###
+Caching the nodes seems to offer an improvement. If you have calculated P(NODE) = x  then if you arrive at the same NODE again, but by a different sequence of moves, you don't have to recalculate that branch.
 
 ### Autoplay safe moves ###
+If a living tile is 100% safe (No mine at this location for all candidate solutions) then don't bother checking any other branches. Since you can't die from playing here it can't affect your chances of winning the game.  This helps reduce the number of living tiles considered going forward. 
